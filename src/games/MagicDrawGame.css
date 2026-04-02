@@ -1,0 +1,154 @@
+.magic-draw-screen {
+  position: fixed;
+  inset: 0;
+  overflow: hidden;
+  background: linear-gradient(135deg, #1a1a2e 0%, #16213e 40%, #0f3460 100%);
+  touch-action: none;
+  user-select: none;
+  -webkit-user-select: none;
+  -webkit-tap-highlight-color: transparent;
+  cursor: crosshair;
+}
+
+.magic-draw-canvas {
+  position: absolute;
+  inset: 0;
+  z-index: 1;
+}
+
+.magic-draw-items {
+  position: absolute;
+  inset: 0;
+  z-index: 2;
+  pointer-events: none;
+}
+
+.magic-draw-screen .back-btn {
+  z-index: 100;
+  background: rgba(255, 255, 255, 0.15);
+  backdrop-filter: blur(8px);
+  -webkit-backdrop-filter: blur(8px);
+  color: #fff;
+  border: 2px solid rgba(255, 255, 255, 0.3);
+}
+
+.magic-clear-btn {
+  position: fixed;
+  bottom: 24px;
+  right: 24px;
+  z-index: 100;
+  width: 64px;
+  height: 64px;
+  border-radius: 50%;
+  border: 3px solid rgba(255, 255, 255, 0.4);
+  background: rgba(255, 255, 255, 0.15);
+  backdrop-filter: blur(8px);
+  -webkit-backdrop-filter: blur(8px);
+  font-size: 32px;
+  cursor: pointer;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  transition: transform 0.2s ease, background 0.2s ease;
+}
+
+.magic-clear-btn:active {
+  transform: scale(0.9);
+  background: rgba(255, 255, 255, 0.3);
+}
+
+/* Spawned item */
+.magic-item {
+  position: absolute;
+  pointer-events: none;
+  animation: magic-pop-in 400ms cubic-bezier(0.34, 1.56, 0.64, 1) forwards,
+    magic-float 3s ease-in-out infinite;
+  animation-delay: 0ms, 400ms;
+  will-change: transform, opacity;
+  filter: drop-shadow(0 2px 8px rgba(0, 0, 0, 0.3));
+  transform: scale(0);
+}
+
+@keyframes magic-pop-in {
+  0% {
+    transform: scale(0) rotate(0deg);
+    opacity: 0;
+  }
+  50% {
+    transform: scale(1.3) rotate(5deg);
+    opacity: 1;
+  }
+  70% {
+    transform: scale(0.9) rotate(-3deg);
+    opacity: 1;
+  }
+  100% {
+    transform: scale(1) rotate(0deg);
+    opacity: 1;
+  }
+}
+
+@keyframes magic-float {
+  0%,
+  100% {
+    translate: 0 0;
+  }
+  50% {
+    translate: 0 -8px;
+  }
+}
+
+/* Swirl-out animation for clearing */
+.magic-item-clear {
+  animation: magic-swirl-out 800ms cubic-bezier(0.55, 0.085, 0.68, 0.53) forwards !important;
+}
+
+@keyframes magic-swirl-out {
+  0% {
+    opacity: 1;
+    transform: scale(1) rotate(0deg) translate(0, 0);
+  }
+  40% {
+    opacity: 0.8;
+    transform: scale(1.2) rotate(180deg) translate(30px, -20px);
+  }
+  100% {
+    opacity: 0;
+    transform: scale(0) rotate(720deg) translate(100px, -100px);
+  }
+}
+
+/* Trail dot */
+.trail-dot {
+  position: absolute;
+  border-radius: 50%;
+  pointer-events: none;
+  will-change: opacity;
+  animation: trail-fade 2s ease-out forwards;
+}
+
+@keyframes trail-fade {
+  0% {
+    opacity: 0.9;
+  }
+  100% {
+    opacity: 0;
+  }
+}
+
+/* Clear button spin on tap */
+.magic-clear-btn-spin {
+  animation: clear-spin 600ms ease-in-out;
+}
+
+@keyframes clear-spin {
+  0% {
+    transform: rotate(0deg) scale(1);
+  }
+  50% {
+    transform: rotate(180deg) scale(1.2);
+  }
+  100% {
+    transform: rotate(360deg) scale(1);
+  }
+}
